@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cwe-sweep"
+version = "0.1.0.dev0"
+description = "CWE-Sweep: a benchmark of multi-weakness security audit-and-harden tasks for coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "harbor>=0.27",            # runs the agent and the grader in containers
+  "huggingface_hub>=0.24",   # fetches the task set
+]
+
+[project.scripts]
+cwe-sweep = "cwe_sweep.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cwe_sweep*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
