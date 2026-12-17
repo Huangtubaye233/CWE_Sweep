@@ -5,12 +5,12 @@
   function menu(open) {
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.querySelector("span").textContent = open ? "Close" : "Menu";
   }
   toggle.addEventListener("click", () => menu(!nav.classList.contains("open")));
   nav.addEventListener("click", () => menu(false));
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("header")) menu(false);
+    if (nav.classList.contains("open") && !event.target.closest("header")) menu(false);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
@@ -20,10 +20,26 @@
   });
   window.matchMedia("(max-width: 780px)").addEventListener("change", () => menu(false));
 
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const sections = links.map(link => document.querySelector(link.hash));
   const progress = document.getElementById("progress");
+  let current = -1;
   function updateProgress() {
     const height = document.documentElement.scrollHeight - innerHeight;
     const scrolled = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0;
+    const threshold = Math.min(innerHeight * .32, 190);
+    let active = -1;
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= threshold) active = index;
+    });
+    if (scrolled >= .995) active = sections.length - 1;
+    if (active !== current) {
+      links.forEach((link, i) => {
+        if (i === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      current = active;
+    }
     progress.style.transform = "scaleX(" + scrolled + ")";
   }
   window.addEventListener("scroll", updateProgress, { passive: true });
@@ -52,4 +68,24 @@
         total + (unit === "sites" ? " annotated weakness sites" : " repositories");
     });
   }
+})();
+
+(() => {
+  const field = document.querySelector(".field");
+  const button = document.getElementById("replay");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  function scan() {
+    if (!motion.matches) return;
+    field.classList.remove("scanning");
+    void field.offsetWidth;
+    field.classList.add("scanning");
+  }
+  button.addEventListener("click", scan);
+  field.addEventListener("animationend", (event) => {
+    if (event.animationName === "sweep") field.classList.remove("scanning");
+  });
+  motion.addEventListener("change", () => field.classList.remove("scanning"));
+  const terrain = field.querySelector("img");
+  if (terrain.complete) scan();
+  else terrain.addEventListener("load", scan, { once: true });
 })();

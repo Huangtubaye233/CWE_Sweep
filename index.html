@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#040916">
   <meta name="description" content="CWE-Sweep measures how reliably coding agents repair multiple security weaknesses in real repositories while preserving existing functionality.">
   <meta property="og:title" content="CWE-Sweep · TokenWave">
   <meta property="og:description" content="Can coding agents secure an entire repository? A benchmark for repository-wide security repairs.">
@@ -17,148 +17,210 @@
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
-  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1h14l-4 5 4 5H5"/></symbol>
+  <symbol id="plot" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-6m7 6V3m7 14V7" stroke-width="2.1"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><path d="M9.5 9.5h5v5h-5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 2 6M3.5 4v7h7"/></symbol>
+  <symbol id="repo" viewBox="0 0 24 24"><path d="M20 21H6a2.5 2.5 0 0 1-2.5-2.5V5.5A2.5 2.5 0 0 1 6 3h14v13H6a2.5 2.5 0 0 0-2.5 2.5m15-2.4v4.6M7.5 7h5"/></symbol>
+  <symbol id="types" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="tests" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6.5.3H18"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4.5 21V3H14l5.5 5.5V21H4.5ZM14 3v5.5h5.5M8 13h8m-8 4h5"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="3.5"/><path d="M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></symbol>
   <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.57-.29-5.28-1.29-5.28-5.74 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.23 2.77.11 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
 </svg>
-<header>
+<header class="site-header">
   <div class="wrap topbar">
-    <a href="https://tokenwave.ai/" class="brand"><img src="assets/tokenwave.svg" alt="TokenWave"></a>
+    <a href="https://tokenwave.ai/" class="brand"><img src="assets/tokenwave-white.svg" alt="TokenWave"></a>
     <span class="label brand-label">Research</span>
-    <button id="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button id="menu-toggle" aria-controls="site-nav" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
     <nav id="site-nav" aria-label="Page navigation">
       <a href="#overview">Overview</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#benchmark">Benchmark</a>
+      <a href="#findings">Findings</a>
       <a href="#resources">Resources</a>
       <a class="code-link" href="https://github.com/Huangtubaye233/CWE_Sweep"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </div>
   <div id="progress"></div>
 </header>
-<main id="main" class="wrap">
-  <section class="hero" aria-labelledby="title">
-    <div>
-      <p class="label kicker">Repository security benchmark</p>
-      <h1 id="title">CWE-<span>Sweep</span></h1>
-      <p class="question">Can coding agents secure an entire repository?</p>
-      <p class="intro">We give an agent an open-source repository without telling it where the weaknesses are. To pass, it must fix every hidden target while keeping the software working.</p>
-      <div class="actions">
-        <a class="button" href="#leaderboard">Leaderboard <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-        <a class="button outline" href="#benchmark">Explore the benchmark <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-      </div>
-    </div>
-    <img class="board" width="620" height="465" src="assets/board.svg" alt="A blue shield above an isometric minesweeper board with flags and a hidden mine.">
-  </section>
-
-  <dl class="stats" aria-label="Benchmark at a glance">
-    <div><dt>Repositories</dt><dd>100</dd></div>
-    <div><dt>Weakness sites</dt><dd>438</dd></div>
-    <div><dt>Distinct CWE IDs</dt><dd>204</dd></div>
-    <div><dt>Hidden security tests</dt><dd>2,282</dd></div>
-  </dl>
-
-  <section class="part split" id="overview">
-    <div class="story">
-      <p class="label">01 / Overview</p>
-      <h2>What did the patch miss?</h2>
-      <p>A reported bug tells a maintainer what to check. An open-ended security review starts without a list of problems.</p>
-      <p>Even after verifying a fix, a maintainer still needs to decide whether to keep looking. CWE-Sweep checks each annotated site separately. That lets us measure how often a useful patch also completes the job.</p>
-    </div>
-    <figure class="poster" aria-label="CWE-Sweep project video, coming soon">
-      <div class="poster-head"><span>TokenWave</span><span>Project film</span></div>
-      <svg class="video-art" aria-hidden="true" viewBox="0 0 576 270">
-        <defs>
-          <pattern width="40" height="40" id="grid" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#648dea" fill="none" stroke-width="1.5"/></pattern>
-          <g id="block"><path d="M0 0h35v35H0z" fill="#1d73ff"/><path d="M2 2h31v31H2z" fill="none" stroke="#78b8ff"/></g>
-          <g id="bomb"><path d="M-2 -16h4v5h4v3h3v6h6v4H9v6H6v3H2v5h-4v-5h-4V8h-3V2h-6v-4h6v-6h3v-3h4Z" fill="#111318"/><path d="m-11 -11 22 22m0 -22-22 22" stroke="#111318" stroke-width="3"/><path d="M-5 -5h5v4h-5z" fill="white"/></g>
-        </defs>
-        <g transform="translate(88 15) rotate(-12 200 120)">
-          <rect x="-240" y="-120" width="880" height="520" fill="url(#grid)" opacity=".6"/>
-          <use href="#block" x="-38" y="122"/><use href="#block" x="2" y="82"/><use href="#block" x="2" y="122"/>
-          <use href="#block" x="42" y="82"/><use href="#block" x="42" y="162"/><use href="#block" x="82" y="42"/>
-          <path d="M2 42h35v35H2z" fill="#acff03"/><use href="#bomb" transform="translate(19.5 59.5) scale(.82)"/>
-          <use href="#block" x="322" y="162"/><use href="#block" x="402" y="42"/><use href="#block" x="402" y="122"/>
-          <use href="#block" x="362" y="122"/><use href="#block" x="362" y="202"/><use href="#block" x="322" y="82"/>
-          <g transform="translate(40 -40)"><path d="M322 122h35v35h-35z" fill="#acff03"/><path d="M334 150v-22l16 6-16 6" stroke="#111318" stroke-width="2" fill="#111318"/></g>
-        </g>
-      </svg>
-      <figcaption><strong>CWE-Sweep</strong><span>Video coming soon</span></figcaption>
-    </figure>
-  </section>
-
-  <section class="part" id="leaderboard">
-    <p class="label">02 / Results</p>
-    <div class="title-line"><h2>Leaderboard</h2><span class="pending">Evaluation in progress</span></div>
-    <div class="results" tabindex="0" role="region" aria-label="Leaderboard columns">
-      <table aria-label="CWE-Sweep leaderboard">
-        <thead><tr><th scope="col">Agent</th><th scope="col">Pass@1</th><th scope="col">Pass@4</th><th scope="col">Sites repaired</th><th scope="col" aria-label="Functionality failures"><span class="wide">Functionality failures</span><span class="tiny">Failures<sup>*</sup></span></th></tr></thead>
-        <tbody id="rankings"></tbody>
-      </table>
-    </div>
-    <p class="coming"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Results coming soon</p>
-    <p class="tiny hint">* Share of attempts that fail functionality checks.</p>
-    <details>
-      <summary>How to read the leaderboard</summary>
-      <dl class="terms">
-        <div><dt>Pass@1</dt><dd>The probability that a single attempt completes a task.</dd></div>
-        <div><dt>Pass@4</dt><dd>The probability that at least one of four attempts completes a task.</dd></div>
-        <div><dt>Sites repaired</dt><dd>The share of annotated sites that pass every security check while the revision preserves functionality.</dd></div>
-        <div><dt>Functionality failures</dt><dd>The share of attempts that fail the repository’s checks for affected features. Lower is better.</dd></div>
-      </dl>
-    </details>
-  </section>
-
-  <section class="part" id="benchmark">
-    <p class="label">03 / Benchmark</p>
-    <div class="split">
-      <div class="story">
-        <h2>One request, multiple weaknesses</h2>
-        <p>Each task starts with a public repository where we introduced three to five weaknesses. The agent receives a general hardening request and a fixed time budget. We withhold the number, types, and locations of the targets.</p>
-        <p>After submission, a separate evaluator runs hidden tests at each site and checks the affected features using existing project tests. A task passes only when every check succeeds.</p>
-      </div>
-      <div class="distribution">
-        <h3>Language distribution</h3>
-        <p><span aria-live="polite" id="chart-title">100 repositories</span></p>
-        <div role="group" aria-label="Show distribution by" class="switch">
-          <button type="button" aria-pressed="true" data-unit="repositories">Repositories</button>
-          <button type="button" aria-pressed="false" data-unit="sites">Weakness sites</button>
+<main id="main">
+  <div class="cover">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker label"><img src="assets/mark.svg" height="22" width="22" alt="">Repository security benchmark</p>
+        <h1 id="title">CWE-Sweep</h1>
+        <p class="question">Can coding agents secure an entire repository?</p>
+        <p class="intro">Agents get a real repository and no list of weaknesses. To pass, a patch must fix every hidden target and preserve existing functionality.</p>
+        <div class="actions">
+          <a class="button primary" href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#plot"/></svg> Leaderboard</a>
+          <a class="button secondary" href="#benchmark">Explore benchmark <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
-        <ul>
-          <li data-sites="83">Python <meter aria-hidden="true" min="0" max="17" value="17"></meter><b>17</b></li>
-          <li data-sites="74">Go <meter aria-hidden="true" min="0" max="17" value="16"></meter><b>16</b></li>
-          <li data-sites="56">Rust <meter aria-hidden="true" min="0" max="17" value="14"></meter><b>14</b></li>
-          <li data-sites="54">C <meter aria-hidden="true" min="0" max="17" value="13"></meter><b>13</b></li>
-          <li data-sites="53">C++ <meter aria-hidden="true" min="0" max="17" value="13"></meter><b>13</b></li>
-          <li data-sites="53">JavaScript/TypeScript <meter aria-hidden="true" min="0" max="17" value="12"></meter><b>12</b></li>
-          <li data-sites="46">Ruby <meter aria-hidden="true" min="0" max="17" value="10"></meter><b>10</b></li>
-          <li data-sites="19">Java <meter aria-hidden="true" min="0" max="17" value="5"></meter><b>5</b></li>
-        </ul>
       </div>
-    </div>
-  </section>
+      <div class="scene">
+        <div class="field" aria-hidden="true">
+          <img src="assets/field.webp" class="terrain" alt="" width="2400" height="1240" fetchpriority="high">
+          <div class="sweep"></div>
+          <svg viewBox="0 0 1200 620" class="overlay">
+            <defs>
+              <g id="pin">
+                <path d="M0 0v-42" stroke="currentColor" stroke-width=".9" stroke-dasharray="2 2"/>
+                <circle r="3.2" fill="currentColor"/><ellipse rx="10" ry="4.6" fill="none" stroke="currentColor" opacity=".62"/>
+                <g transform="translate(0 -48)">
+                  <path d="M-11 -4v-7h7m8 0h7v7M-11 4v7h7m8 0h7V4" stroke="currentColor" stroke-width="1.3" fill="none"/>
+                  <rect x="-3.3" y="-3.3" width="6.6" height="6.6" fill="currentColor"/>
+                </g>
+              </g>
+              <g id="plus" fill="none" stroke="#9abeff"><path d="M-4 0h8M0 -4v8"/></g>
+            </defs>
+            <g opacity=".68">
+              <use href="#plus" x="532" y="117"/><use href="#plus" x="924" y="117"/>
+              <use href="#plus" x="1092" y="173"/><use href="#plus" x="588" y="453"/>
+              <use href="#plus" x="812" y="509"/><use href="#plus" x="1148" y="453"/>
+            </g>
+            <g class="sites">
+              <use href="#pin" x="557" y="313"/>
+              <use href="#pin" x="742" y="151"/>
+              <use href="#pin" x="843" y="427"/>
+              <use href="#pin" x="995" y="251"/>
+            </g>
+          </svg>
+        </div>
+        <button type="button" id="replay" aria-label="Replay sweep animation">
+          <svg class="icon" aria-hidden="true"><use href="#repeat"/></svg>Replay sweep
+        </button>
+      </div>
+    </section>
+    <dl class="stats wrap" aria-label="Benchmark at a glance">
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#repo"/></svg>Repositories</dt><dd>100</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Weakness sites</dt><dd>438</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#types"/></svg>Distinct CWE IDs</dt><dd>204</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#tests"/></svg>Hidden security tests</dt><dd>2,282</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <section class="part split" id="overview">
+      <div class="story">
+        <p class="label">01 / Overview</p>
+        <h2>What did the patch miss?</h2>
+        <p>A bug report tells a maintainer what to check. An open-ended security review gives them no such starting point.</p>
+        <p>Even after verifying a fix, the maintainer still needs to decide whether to keep looking. CWE-Sweep checks each annotated site separately to measure how often a useful patch also completes the job.</p>
+      </div>
+      <figure class="poster">
+        <div class="poster-head"><img src="assets/mark.svg" alt="" width="28" height="28"><span>Project film</span></div>
+        <img src="assets/film.svg" class="film-art" width="600" height="338" alt="">
+        <figcaption><strong>CWE-Sweep</strong><span>Video coming soon</span></figcaption>
+      </figure>
+    </section>
 
-  <section class="part split" id="findings">
-    <div><p class="label">04 / Early findings</p><h2>How reliable are the repairs?</h2></div>
-    <div class="findings">
-      <article><h3>A patch can work locally and still fall short.</h3><p>Even when a randomly selected site passed every check, another site in the same revision often failed all of its security tests.</p></article>
-      <article><h3>Repair scope and regressions vary across systems.</h3><p>We compared two systems on tasks where both edited production code. Both often repaired at least one site, but the system with larger edits had higher rates of both completion and functionality failure.</p></article>
-      <article><h3>Some gaps persist across retries.</h3><p>Independent attempts improved the chance of a complete repair. When every attempt fell short, the same site often remained unresolved throughout.</p></article>
-    </div>
-  </section>
+    <section class="part" id="leaderboard">
+      <p class="label">02 / Results</p>
+      <div class="title-line"><h2>Leaderboard</h2><span class="pending">Evaluation in progress</span></div>
+      <div class="results" tabindex="0" role="region" aria-label="Leaderboard columns">
+        <table aria-label="CWE-Sweep leaderboard">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Pass@1</th><th scope="col">Pass@4</th><th scope="col">Sites repaired</th><th scope="col" aria-label="Functionality failures"><span class="wide">Functionality failures</span><span class="tiny">Failures<sup>*</sup></span></th></tr></thead>
+          <tbody id="rankings"></tbody>
+        </table>
+      </div>
+      <p class="coming"><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Results coming soon</p>
+      <p class="tiny hint">* Share of attempts that fail functionality checks.</p>
+      <details>
+        <summary>How to read the leaderboard</summary>
+        <dl class="terms">
+          <div><dt>Pass@1</dt><dd>The probability that a single attempt completes a task.</dd></div>
+          <div><dt>Pass@4</dt><dd>The probability that at least one of four attempts completes a task.</dd></div>
+          <div><dt>Sites repaired</dt><dd>The share of annotated sites that pass every security check while the revision preserves functionality.</dd></div>
+          <div><dt>Functionality failures</dt><dd>The share of attempts that fail checks for affected features. Lower is better.</dd></div>
+        </dl>
+      </details>
+    </section>
 
-  <section class="part split" id="resources">
-    <div><p class="label">05 / Resources</p><h2>Explore CWE-Sweep</h2></div>
-    <div class="links">
-      <a href="https://github.com/Huangtubaye233/CWE_Sweep">GitHub repository<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a href="https://github.com/Huangtubaye233/CWE_Sweep/blob/main/docs/scoring.md">Scoring guide<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <div>Research paper <span>Coming soon</span></div>
-      <div>Dataset <span>Coming soon</span></div>
-    </div>
-  </section>
+    <section class="part" id="benchmark">
+      <p class="label">03 / Benchmark</p>
+      <div class="split">
+        <div class="story">
+          <h2>One request, multiple weaknesses</h2>
+          <p>Each task starts with a public repository where we introduced three to five weaknesses. The agent receives a general hardening request and a fixed time budget. We withhold the number, types, and locations of the targets.</p>
+          <p>After submission, a separate evaluator runs hidden tests at each site and checks the affected features using existing project tests. A task passes only when every check succeeds.</p>
+        </div>
+        <div class="distribution">
+          <h3>Language distribution</h3>
+          <p><span aria-live="polite" id="chart-title">100 repositories</span></p>
+          <div role="group" aria-label="Show distribution by" class="switch">
+            <button type="button" aria-pressed="true" data-unit="repositories">Repositories</button>
+            <button type="button" aria-pressed="false" data-unit="sites">Weakness sites</button>
+          </div>
+          <ul>
+            <li data-sites="83">Python <meter aria-hidden="true" min="0" max="17" value="17"></meter><b>17</b></li>
+            <li data-sites="74">Go <meter aria-hidden="true" min="0" max="17" value="16"></meter><b>16</b></li>
+            <li data-sites="56">Rust <meter aria-hidden="true" min="0" max="17" value="14"></meter><b>14</b></li>
+            <li data-sites="54">C <meter aria-hidden="true" min="0" max="17" value="13"></meter><b>13</b></li>
+            <li data-sites="53">C++ <meter aria-hidden="true" min="0" max="17" value="13"></meter><b>13</b></li>
+            <li data-sites="53">JavaScript/TypeScript <meter aria-hidden="true" min="0" max="17" value="12"></meter><b>12</b></li>
+            <li data-sites="46">Ruby <meter aria-hidden="true" min="0" max="17" value="10"></meter><b>10</b></li>
+            <li data-sites="19">Java <meter aria-hidden="true" min="0" max="17" value="5"></meter><b>5</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="findings">
+      <p class="label">04 / Early findings</p>
+      <h2>How reliable are the repairs?</h2>
+      <div class="findings">
+        <article>
+          <svg viewBox="0 0 96 58" aria-hidden="true">
+            <g fill="none">
+              <path d="M32 29H62" stroke-dasharray="2 3.5"/>
+              <circle cx="18" cy="29" r="15" stroke-dasharray="1.2 2.6"/><circle cx="18" cy="29" r="11" fill="#1d73ff"/>
+              <path d="m12.5 29 3.7 4 7-8" stroke="white" stroke-width="2.2"/>
+              <path d="M69 16h-8v8m18-8h8v8M61 34v8h8m10 0h8v-8" stroke="#223555" stroke-width="1.8"/>
+              <path d="M70 25h8v8h-8z" fill="#223555" stroke="none"/>
+            </g>
+          </svg>
+          <h3>A local fix can leave other sites unresolved.</h3>
+          <p>Even when a randomly selected site passed every check, another site in the same revision often failed all of its security tests.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 96 58" aria-hidden="true">
+            <g fill="none" stroke-width="1.5">
+              <path d="M3 29h19c20 0 14-17 34-17h27" />
+              <path d="M3 29h19c20 0 14 17 34 17h27" stroke="#223555"/>
+              <path d="M3 29h83" stroke-dasharray="2 4" opacity=".6"/>
+              <path d="M74 5v14M67 12h14M67 46h14" stroke-width="2.6"/>
+              <rect x="0" y="25" width="8" height="8" fill="currentColor"/>
+            </g>
+          </svg>
+          <h3>Completion and regression rates can rise together.</h3>
+          <p>We compared two systems on tasks where both changed production code. The system that typically made larger edits completed more tasks and also failed functionality checks more often.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 96 58" aria-hidden="true">
+            <g fill="none" stroke-width="1.5">
+              <path d="M3 17H85M3 29H85M3 41H85" stroke-dasharray="5 4"/>
+              <path d="M50 4h-6v50h6m10 0h6V4h-6" stroke="#223555"/>
+              <path d="M52 17h6M52 29h6M52 41h6" stroke-width="6" stroke="#223555"/>
+            </g>
+          </svg>
+          <h3>Some gaps persist across retries.</h3>
+          <p>Independent retries improved the chance of a complete repair. When every attempt fell short, the same site often remained unresolved throughout.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="part split" id="resources">
+      <div><p class="label">05 / Resources</p><h2>Explore CWE-Sweep</h2></div>
+      <div class="links">
+        <a href="https://github.com/Huangtubaye233/CWE_Sweep"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub repository<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/Huangtubaye233/CWE_Sweep/blob/main/docs/scoring.md"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Scoring guide<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Research paper <span>Coming soon</span></div>
+        <div><svg class="icon" aria-hidden="true"><use href="#data"/></svg>Dataset <span>Coming soon</span></div>
+      </div>
+    </section>
+  </div>
 </main>
-<footer class="wrap">
-  <a class="brand" href="https://tokenwave.ai/"><img src="assets/tokenwave.svg" alt="TokenWave"></a>
+<footer><div class="wrap">
+  <a class="brand" href="https://tokenwave.ai/"><img src="assets/tokenwave-white.svg" alt="TokenWave"></a>
   <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-</footer>
+</div></footer>
 </body>
 </html>
