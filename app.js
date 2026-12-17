@@ -71,21 +71,79 @@
 })();
 
 (() => {
-  const field = document.querySelector(".field");
-  const button = document.getElementById("replay");
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  function scan() {
-    if (!motion.matches) return;
-    field.classList.remove("scanning");
-    void field.offsetWidth;
-    field.classList.add("scanning");
-  }
-  button.addEventListener("click", scan);
-  field.addEventListener("animationend", (event) => {
-    if (event.animationName === "sweep") field.classList.remove("scanning");
+  // The interactive illustration is an example, independent of the leaderboard.
+  const scene = document.querySelector(".scene");
+  const status = scene.querySelector("#status");
+  const steps = scene.querySelectorAll("[data-step]");
+  const features = scene.querySelector(".features");
+  const sites = Array.from(scene.querySelectorAll("[data-site]"), button => {
+    const name = button.dataset.site;
+    const piece = scene.querySelector('[data-piece="' + name + '"]');
+    const lead = scene.querySelector('[data-lead="' + name + '"]');
+    const label = button.textContent.trim();
+    button.setAttribute("aria-label", "Patch " + label);
+    return {button, piece, lead, label, openPath: lead.getAttribute("d"), fixed: false};
   });
-  motion.addEventListener("change", () => field.classList.remove("scanning"));
-  const terrain = field.querySelector("img");
-  if (terrain.complete) scan();
-  else terrain.addEventListener("load", scan, { once: true });
+
+  function show(mode) {
+    const open = sites.filter(site => !site.fixed);
+    const count = sites.length - open.length;
+    const complete = open.length === 0;
+    scene.dataset.mode = mode;
+    scene.classList.toggle("passed", mode === "verify" && complete);
+    for (const step of steps) {
+      step.setAttribute("aria-pressed", String(step.dataset.step === mode));
+      if (step.dataset.step === "patch") step.setAttribute("aria-disabled", String(complete));
+    }
+    for (const {button, piece, lead, openPath, fixed} of sites) {
+      button.setAttribute("aria-pressed", String(fixed));
+      for (const part of [button, piece, lead]) part.classList.toggle("fixed", fixed);
+      lead.setAttribute("d", fixed ? lead.dataset.joined : openPath);
+    }
+    // This example holds functionality constant to isolate the effect of an omitted site.
+    features.hidden = mode !== "verify";
+    if (mode === "verify") {
+      const gap = open.length === 1 ? open[0].label + " open" : open.length + " sites open";
+      status.textContent = complete ? "Pass · All sites fixed" : "Fail · " + gap;
+    } else {
+      status.textContent = count ? count + " of " + sites.length + " sites patched." : "Choose a layer to patch.";
+    }
+  }
+
+  function highlight(active) {
+    for (const site of sites) {
+      for (const part of [site.button, site.piece, site.lead]) {
+        part.classList.toggle("lit", site === active);
+      }
+    }
+  }
+
+  for (const site of sites) {
+    for (const target of [site.button, site.piece]) {
+      target.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "touch") highlight(site);
+      });
+      target.addEventListener("pointerleave", () => highlight(null));
+      target.addEventListener("click", () => {
+        site.fixed = !site.fixed;
+        show(sites.some(item => item.fixed) ? "patch" : "surface");
+      });
+    }
+    site.button.addEventListener("focus", () => {
+      if (site.button.matches(":focus-visible")) highlight(site);
+    });
+    site.button.addEventListener("blur", () => highlight(null));
+  }
+
+  function reset() {
+    for (const site of sites) site.fixed = false;
+    show("surface");
+  }
+  scene.querySelector(".reset").addEventListener("click", reset);
+  scene.querySelector('[data-step="surface"]').addEventListener("click", reset);
+  scene.querySelector('[data-step="patch"]').addEventListener("click", () => {
+    const next = sites.find(site => !site.fixed);
+    if (next) next.button.click();
+  });
+  scene.querySelector('[data-step="verify"]').addEventListener("click", () => show("verify"));
 })();
