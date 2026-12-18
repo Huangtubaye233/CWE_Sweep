@@ -1,33 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="none">
   <defs>
-    <path id="plate" d="M0 -120Q50 -88 121 -78V-12Q121 79 0 140Q-121 79 -121 -12V-78Q-50 -88 0 -120Z"/>
-    <g id="lines">
-      <use href="#plate" x="24" y="12"/>
-      <use href="#plate" x="18" y="9"/>
-      <use href="#plate" x="12" y="6"/>
-      <use href="#plate" x="6" y="3"/>
-      <use href="#plate"/>
-    </g>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <path d="M1 0V6" stroke="#adf3ff"/>
-    </pattern>
     <linearGradient id="cover" x2="1" y2=".2">
       <stop stop-color="#071e67"/><stop offset=".75" stop-color="#105af0"/><stop offset="1" stop-color="#307bff"/>
     </linearGradient>
+    <linearGradient id="glass" x1="0" x2=".7" y2="1">
+      <stop stop-color="#438eff"/><stop offset="1" stop-color="#124be4"/>
+    </linearGradient>
+    <path id="face" d="M-56 -5 8 -33 56 5 -8 33Z"/>
+    <g id="key" stroke="#8ccaff" stroke-width="1.5">
+      <path d="M-56 -5V9L-8 47 56 19V5" fill="#0d30ad"/>
+      <use href="#face" fill="url(#glass)"/>
+      <path d="M-8 33V47M-43 -5 6 -27 45 4" opacity=".7"/>
+    </g>
+    <g id="cell">
+      <use href="#face" stroke="#81caff" stroke-width="1.5" fill="#0c349f" fill-opacity=".78"/>
+      <path stroke="#bacfff" stroke-width="3" d="m-44 -10-12 5 9 7M-16 27l8 6 12-5M46 -3l10 8-13 6M-4 -28l12-5 9 7"/>
+    </g>
+    <g id="one"><use href="#cell"/><path d="M-7 -6 0 -14V13M-10 13H10" transform="matrix(1 -.44 .56 .79 0 0)" stroke="white" stroke-width="5"/></g>
+    <g id="two"><use href="#cell"/><path d="M-10 -7v-3l4 -4H6l4 4v6L-10 8v6H11" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#63fff1" stroke-width="5"/></g>
   </defs>
   <rect width="600" height="338" fill="url(#cover)"/>
-  <g stroke="#b4e7ff">
-    <path d="M30 86H600M30 102H600M317 0V338M501 0V338M620 198 205 338M597 55 184 194M112 0 600 244" opacity=".32"/>
-    <path d="M310 86h14m-7-7v14M494 102h14m-7-7v14"/>
-    <g transform="matrix(1 -.36 0 1 425 157)">
-      <g opacity=".5" stroke-width="1">
-        <use href="#lines" x="60" y="30"/><use href="#lines" x="30" y="15"/><use href="#lines"/>
-      </g>
-      <path d="M-121 -78l84 42M0 -120l84 42M121 -78l84 42M0 140l84 42M-121 -12l84 42"/>
-      <use href="#plate" fill="#105af0" fill-opacity=".78" stroke-width="2"/>
-      <path d="M-121 -78Q-50 -88 0 -120V-89Q-50 -60 -121 -51Z" fill="url(#hatch)"/>
-      <path d="M-121 -40H121M-110 38H110M0 -140V-40M0 38V140"/>
-      <path d="M-17 -16 -39 0 -17 16M17 -16 39 0 17 16M7 -24 -7 24" stroke="white" stroke-width="4"/>
-    </g>
+  <g opacity=".43" stroke="#88d9ff">
+    <path d="M100 175 522 -10M60 130 381 -10M176 0 600 331M420 0V338M301 0V153M281 111H600M270 338 600 194M233 111 420 255M275 116 411 221"/>
+    <path d="M282 49V151M395 69V123M451 243V328M563 253V338" stroke-dasharray="5 5"/>
+    <path d="M294 111h14m-7-7v14M413 111h14m-7-7v14" stroke="white" stroke-width="1.6"/>
+  </g>
+  <use href="#key" x="525" y="27"/><use href="#key" x="573" y="77"/>
+  <use href="#key" x="338" y="59"/><use href="#key" x="405" y="101"/>
+  <use href="#one" x="456" y="153"/><use href="#one" x="591" y="93"/>
+  <use href="#two" x="523" y="123"/><use href="#one" x="388" y="183"/>
+  <use href="#key" x="614" y="164"/><use href="#two" x="440" y="223"/>
+  <use href="#one" x="560" y="234"/><use href="#key" x="493" y="264"/>
+  <use href="#key" x="385" y="286"/><use href="#key" x="542" y="320"/>
+  <g transform="translate(508 193)">
+    <use href="#face" stroke="#ffbd89" stroke-width="2.5" fill="#1b3aac"/>
+    <path d="M-16 0 1-8 16 1-1 9Z" fill="#ff9955"/>
+    <path d="M0 0V-123" stroke="#ffdaa3" stroke-width="3.5"/>
+    <path d="M1-122 63-102 1-73Z" fill="#ff9955" stroke="#ffdc9d" stroke-width="1.5"/>
+    <path d="M18-111 11-88M28-108 22-91" stroke="#a63716" stroke-width="3"/>
   </g>
 </svg>

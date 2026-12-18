@@ -71,79 +71,110 @@
 })();
 
 (() => {
-  // The interactive illustration is an example, independent of the leaderboard.
-  const scene = document.querySelector(".scene");
-  const status = scene.querySelector("#status");
-  const steps = scene.querySelectorAll("[data-step]");
-  const features = scene.querySelector(".features");
-  const sites = Array.from(scene.querySelectorAll("[data-site]"), button => {
-    const name = button.dataset.site;
-    const piece = scene.querySelector('[data-piece="' + name + '"]');
-    const lead = scene.querySelector('[data-lead="' + name + '"]');
-    const label = button.textContent.trim();
-    button.setAttribute("aria-label", "Patch " + label);
-    return {button, piece, lead, label, openPath: lead.getAttribute("d"), fixed: false};
+  const board = document.querySelector(".minefield");
+  const scene = board.parentElement;
+  const cells = Array.from(board.querySelectorAll(".cell"), element => {
+    const [col, row] = Array.from(element.dataset.at, Number);
+    const {e: x, f: y} = element.transform.baseVal.getItem(0).matrix;
+    return {element, col, row, x, y, flag: element.classList.contains("marked")};
   });
 
-  function show(mode) {
-    const open = sites.filter(site => !site.fixed);
-    const count = sites.length - open.length;
-    const complete = open.length === 0;
-    scene.dataset.mode = mode;
-    scene.classList.toggle("passed", mode === "verify" && complete);
-    for (const step of steps) {
-      step.setAttribute("aria-pressed", String(step.dataset.step === mode));
-      if (step.dataset.step === "patch") step.setAttribute("aria-disabled", String(complete));
+  const row = board.querySelector(".row");
+  const column = board.querySelector(".column");
+  let current = null;
+  function reveal(active) {
+    if (active === current) return;
+    current = active;
+    scene.classList.toggle("inspecting", !!active);
+    if (active) {
+      const i = active.row + .5;
+      const j = active.col + .5;
+      row.setAttribute("transform", `translate(${78 + 38*i} ${255 + 29*i})`);
+      column.setAttribute("transform", `translate(${78 + 50*j} ${255 - 22*j})`);
     }
-    for (const {button, piece, lead, openPath, fixed} of sites) {
-      button.setAttribute("aria-pressed", String(fixed));
-      for (const part of [button, piece, lead]) part.classList.toggle("fixed", fixed);
-      lead.setAttribute("d", fixed ? lead.dataset.joined : openPath);
-    }
-    // This example holds functionality constant to isolate the effect of an omitted site.
-    features.hidden = mode !== "verify";
-    if (mode === "verify") {
-      const gap = open.length === 1 ? open[0].label + " open" : open.length + " sites open";
-      status.textContent = complete ? "Pass · All sites fixed" : "Fail · " + gap;
-    } else {
-      status.textContent = count ? count + " of " + sites.length + " sites patched." : "Choose a layer to patch.";
+    for (const cell of cells) {
+      const aligned = active && (cell.col === active.col || cell.row === active.row);
+      cell.element.classList.toggle("aligned", !!aligned);
+      const nearby = active && Math.abs(cell.col - active.col) <= 1 && Math.abs(cell.row - active.row) <= 1;
+      cell.element.classList.toggle("focus", active === cell);
+      cell.element.classList.toggle("near", !!nearby && active !== cell);
     }
   }
 
-  function highlight(active) {
-    for (const site of sites) {
-      for (const part of [site.button, site.piece, site.lead]) {
-        part.classList.toggle("lit", site === active);
+  // Map to the drawing, not the animated faces. Include the upright flag in the hit area.
+  function locate(event) {
+    const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(board.getScreenCTM().inverse());
+    let nearest = null;
+    let distance = 1.6;
+    for (const cell of cells) {
+      const dx = p.x - cell.x;
+      const dy = p.y - cell.y;
+      if (cell.flag && ((Math.abs(dx) < 5 && dy > -104 && dy < 0) ||
+          (dx >= 0 && dx <= 51 && dy > -101 + dx/3 && dy < -61 - dx*.45))) {
+        return cell;
+      }
+      // Inverse of the two cell directions (50, -22) and (38, 29).
+      const d = Math.max(Math.abs(29*dx - 38*dy), Math.abs(22*dx + 50*dy)) / 1143;
+      if (d < distance) {
+        distance = d;
+        nearest = cell;
       }
     }
+    return nearest;
   }
 
-  for (const site of sites) {
-    for (const target of [site.button, site.piece]) {
-      target.addEventListener("pointerenter", event => {
-        if (event.pointerType !== "touch") highlight(site);
-      });
-      target.addEventListener("pointerleave", () => highlight(null));
-      target.addEventListener("click", () => {
-        site.fixed = !site.fixed;
-        show(sites.some(item => item.fixed) ? "patch" : "surface");
-      });
-    }
-    site.button.addEventListener("focus", () => {
-      if (site.button.matches(":focus-visible")) highlight(site);
+  let frame = 0;
+  let pointer;
+  function inspect(event) {
+    if (event.pointerType === "touch") return;
+    if (observer) stopPreview();
+    pointer = event;
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      reveal(locate(pointer));
     });
-    site.button.addEventListener("blur", () => highlight(null));
   }
+  function clear() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pointer = null;
+    reveal(null);
+  }
+  board.addEventListener("pointerenter", inspect, {passive:true});
+  board.addEventListener("pointermove", inspect, {passive:true});
+  board.addEventListener("pointerleave", clear);
+  board.addEventListener("pointercancel", clear);
+  window.addEventListener("blur", clear);
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", () => {
+    if (pointer) clear();
+  }, {passive:true});
 
-  function reset() {
-    for (const site of sites) site.fixed = false;
-    show("surface");
+  // Give touch-only screens one short preview without taking over any scroll gestures.
+  const preview = matchMedia("(hover:none) and (prefers-reduced-motion:no-preference)");
+  let timer;
+  let observer;
+  function stopPreview() {
+    observer?.disconnect();
+    observer = null;
+    clearTimeout(timer);
   }
-  scene.querySelector(".reset").addEventListener("click", reset);
-  scene.querySelector('[data-step="surface"]').addEventListener("click", reset);
-  scene.querySelector('[data-step="patch"]').addEventListener("click", () => {
-    const next = sites.find(site => !site.fixed);
-    if (next) next.button.click();
-  });
-  scene.querySelector('[data-step="verify"]').addEventListener("click", () => show("verify"));
+  if (preview.matches && "IntersectionObserver" in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      if (!observer || entry.intersectionRatio < .35) return;
+      observer?.disconnect();
+      const path = ["23", "33", "43", "53", "63"];
+      function next() {
+        const key = path.shift();
+        reveal(cells.find(cell => cell.element.dataset.at === key) || null);
+        if (key) timer = setTimeout(next, 490);
+      }
+      timer = setTimeout(next, 650);
+    }, {threshold:.35});
+    observer.observe(board);
+    preview.addEventListener("change", () => {
+      stopPreview();
+      clear();
+    });
+  }
 })();
