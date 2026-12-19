@@ -124,20 +124,14 @@ h1 span {color:#428aff}
 :is(.near,.focus) .locator, :is(.near,.focus) .secret {opacity:1}
 :is(.near,.focus) .lid {opacity:0; translate:0 -18px}
 :is(.near,.focus) .lid, :is(.near,.focus) .secret {transition-duration:.18s}
+.cell.near .secret {filter:drop-shadow(0 0 3px var(--light))}
+.cell.focus .secret {filter:drop-shadow(0 0 8px var(--light))}
 .cell.focus .locator {stroke-width:3.7; filter:drop-shadow(0 0 4px var(--light))}
 .cell.focus .pennant {filter:drop-shadow(0 0 7px #ff8d5575)}
 .cell.focus use:first-child {filter:drop-shadow(0 5px 9px #1d77ffb3)}
 .cell.focus.danger use:first-child {filter:drop-shadow(0 5px 9px #ff734780)}
-.sweep-hint {display:none}
 @media(any-hover:hover) and (any-pointer:fine) {
   .js .minefield {cursor:crosshair}
-  .js .sweep-hint {
-    display:flex; align-items:center; gap:9px; position:absolute; right:1%; bottom:1%;
-    font:500 11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.1em; color:#b6caf0;
-    pointer-events:none; transition:opacity .35s;
-  }
-  .sweep-hint svg {color:#84bdff}
-  .inspecting .sweep-hint {opacity:0}
 }
 @media (prefers-reduced-motion:no-preference) {
   .inspecting .axes {stroke-dasharray:65 13 2 6; animation:current 2.5s linear infinite}
@@ -160,7 +154,6 @@ h1 span {color:#428aff}
 @media(max-width:780px) {
   .scene {margin:20px auto 0; max-width:550px}
   .minefield {width:110%; margin-inline:-5%}
-  .js .sweep-hint {font-size:10px; bottom:-2%}
 }
 
 /* Benchmark inventory */

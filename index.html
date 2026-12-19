@@ -115,17 +115,29 @@
               <use href="#rhombus" fill="url(#base)" stroke="#3775ed" stroke-width="1.1"/>
               <use href="#corners" stroke="#82b5ff" opacity=".85" stroke-width="1.6"/>
             </g>
-            <g id="one" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#b9e2ff" stroke-width="3.8">
-              <path d="M-7 -5.5 1 -11V11M-7 11H9"/>
+            <g id="node" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#b9e2ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-4 -3-12 -10M4 -3l8-7M-4 3l-8 7M4 3l8 7"/>
+              <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.7" fill="#092d77"/>
+              <circle cx="-12" cy="-10" r="2.4" fill="#b9e2ff" stroke="none"/>
+              <circle cx="12" cy="-10" r="2.4" fill="#b9e2ff" stroke="none"/>
+              <circle cx="-12" cy="10" r="2.4" fill="#b9e2ff" stroke="none"/>
+              <circle cx="12" cy="10" r="2.4" fill="#b9e2ff" stroke="none"/>
             </g>
-            <g id="two" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#63fff1" stroke-width="3.8">
-              <path d="M-8 -5v-3l3-3H5l3 3v5L-8 7v4H9"/>
+            <g id="key" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#63fff1" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="-6" cy="0" r="6.3" fill="#092d77"/>
+              <circle cx="-6" cy="0" r="1.8" fill="#63fff1" stroke="none"/>
+              <path d="M0 0h14M7 0v4.6M11 0v3"/>
             </g>
-            <g id="three" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#c6ff72" stroke-width="3.8">
-              <path d="M-8 -11H8V-5L2 -1H-4M2 -1l6 4v5l-3 3H-9"/>
+            <g id="bug" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#c6ff72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-7 -5h-6M-8 0h-7M-7 5h-6M7 -5h6M8 0h7M7 5h6"/>
+              <path d="M-5 -8Q0 -13 5 -8v14Q0 12-5 6Z" fill="#183d52"/>
+              <path d="M0 -8v16M-4 -3h8M-4 3h8"/>
+              <circle cx="-2.3" cy="-5.1" r="1.3" fill="#c6ff72" stroke="none"/>
+              <circle cx="2.3" cy="-5.1" r="1.3" fill="#c6ff72" stroke="none"/>
             </g>
-            <g id="clear" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#8dffe9" stroke-width="3">
-              <path d="m-10 0 7 7 14-15"/>
+            <g id="scan" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#8dffe9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-7 -11h-6v6M7 -11h6v-6M-7 11h-6V5M7 11h6V5"/>
+              <path d="m-7 0 5 5 10-11" stroke-width="3.1"/>
             </g>
             <g id="star" stroke="currentColor">
               <path d="M0 -19V19M-19 0H19M-13 -13 13 13M-13 13 13 -13" stroke-width="3.2"/>
@@ -208,77 +220,73 @@
             <g transform="translate(738 307.5)"><use href="#socket"/><path d="M-41 -3.3l33 35M41 3.3l33 35M-5.6 23.8l33 35"/></g>
           </g>
           <g class="grid">
-            <g class="cell loose" data-at="70" transform="translate(505 56.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="40" transform="translate(275 78.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="60" transform="translate(418 99.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="71" transform="translate(534 113.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="50" transform="translate(347 114.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="72" transform="translate(643 140.5)"><use href="#empty"/><use href="#two" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="70" transform="translate(505 56.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="40" transform="translate(275 78.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="60" transform="translate(418 99.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="71" transform="translate(534 113.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="50" transform="translate(347 114.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="72" transform="translate(643 140.5)"><use href="#empty"/><use href="#key" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="61" transform="translate(460 155.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="20" transform="translate(211 161.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="51" transform="translate(410 177.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="20" transform="translate(211 161.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="51" transform="translate(410 177.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
             <g class="cell danger loose" data-at="30" transform="translate(270 178.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="62" transform="translate(498 184.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="41" transform="translate(360 199.5)"><use href="#empty"/><use href="#two" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="00" transform="translate(96 204.5)"><use href="#empty"/><use href="#clear" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="52" transform="translate(448 206.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="74" transform="translate(641 212.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="63" transform="translate(536 213.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="75" transform="translate(726 215.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="10" transform="translate(158 218.5)"><use href="#empty"/><use href="#clear" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="31" transform="translate(310 221.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="62" transform="translate(498 184.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="41" transform="translate(360 199.5)"><use href="#empty"/><use href="#key" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="00" transform="translate(96 204.5)"><use href="#empty"/><use href="#scan" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="52" transform="translate(448 206.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="74" transform="translate(641 212.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="63" transform="translate(536 213.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="75" transform="translate(726 215.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="10" transform="translate(158 218.5)"><use href="#empty"/><use href="#scan" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="31" transform="translate(310 221.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="42" transform="translate(398 228.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="53" transform="translate(486 235.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="64" transform="translate(574 242.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="21" transform="translate(260 243.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="32" transform="translate(348 250.5)"><use href="#empty"/><use href="#two" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="43" transform="translate(436 257.5)"><use href="#empty"/><use href="#three"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="54" transform="translate(524 264.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="11" transform="translate(210 265.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="65" transform="translate(612 271.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="01" transform="translate(146 272.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="22" transform="translate(298 272.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="53" transform="translate(486 235.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="64" transform="translate(574 242.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="21" transform="translate(260 243.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="32" transform="translate(348 250.5)"><use href="#empty"/><use href="#key" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="43" transform="translate(436 257.5)"><use href="#empty"/><use href="#bug"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="54" transform="translate(524 264.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="11" transform="translate(210 265.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="65" transform="translate(612 271.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="01" transform="translate(146 272.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="22" transform="translate(298 272.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
             <g class="cell danger marked" data-at="73" transform="translate(586 191.5)"><use href="#pad"/><use href="#flag" class="pennant"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="76" transform="translate(700 278.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="76" transform="translate(700 278.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="33" transform="translate(386 279.5)"><use href="#pad"/><use href="#mine"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="44" transform="translate(474 286.5)"><use href="#empty"/><use href="#three" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="55" transform="translate(562 293.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="12" transform="translate(248 294.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="44" transform="translate(474 286.5)"><use href="#empty"/><use href="#bug" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="55" transform="translate(562 293.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="12" transform="translate(248 294.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="66" transform="translate(650 300.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="23" transform="translate(336 301.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="23" transform="translate(336 301.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="34" transform="translate(424 308.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="56" transform="translate(600 322.5)"><use href="#empty"/><use href="#two" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="13" transform="translate(286 323.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="67" transform="translate(688 329.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="24" transform="translate(374 330.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="35" transform="translate(462 337.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="77" transform="translate(771 342.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="46" transform="translate(550 344.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="03" transform="translate(236 345.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="14" transform="translate(324 352.5)"><use href="#empty"/><use href="#clear" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="25" transform="translate(412 359.5)"><use href="#empty"/><use href="#two"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="36" transform="translate(500 366.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="47" transform="translate(588 373.5)"><use href="#empty"/><use href="#clear"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="15" transform="translate(362 381.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="04" transform="translate(265 382.5)"><use href="#empty"/><use href="#clear" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="26" transform="translate(450 388.5)"><use href="#empty"/><use href="#one"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="37" transform="translate(538 395.5)"><use href="#empty"/><use href="#clear"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="57" transform="translate(650 398.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="56" transform="translate(600 322.5)"><use href="#empty"/><use href="#key" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="13" transform="translate(286 323.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="67" transform="translate(688 329.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="24" transform="translate(374 330.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="35" transform="translate(462 337.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="77" transform="translate(771 342.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="46" transform="translate(550 344.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="03" transform="translate(236 345.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="14" transform="translate(324 352.5)"><use href="#empty"/><use href="#scan" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="25" transform="translate(412 359.5)"><use href="#empty"/><use href="#key"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="36" transform="translate(500 366.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="47" transform="translate(588 373.5)"><use href="#empty"/><use href="#scan"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="15" transform="translate(362 381.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="04" transform="translate(265 382.5)"><use href="#empty"/><use href="#scan" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="26" transform="translate(450 388.5)"><use href="#empty"/><use href="#node"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="37" transform="translate(538 395.5)"><use href="#empty"/><use href="#scan"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="57" transform="translate(650 398.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
             <g class="cell danger marked" data-at="45" transform="translate(512 315.5)"><use href="#pad"/><use href="#flag" class="pennant"/><use href="#corners" class="locator"/></g>
             <g class="cell danger marked" data-at="02" transform="translate(198 316.5)"><use href="#pad"/><use href="#flag" class="pennant"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="05" transform="translate(226 402.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="05" transform="translate(226 402.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#code-tile" class="lid"/><use href="#corners" class="locator"/></g>
             <g class="cell danger" data-at="16" transform="translate(400 410.5)"><use href="#empty"/><use href="#mine" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell" data-at="27" transform="translate(488 417.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="06" transform="translate(305 444.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="17" transform="translate(429 457.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
-            <g class="cell loose" data-at="07" transform="translate(356 492.5)"><use href="#empty"/><use href="#one" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell" data-at="27" transform="translate(488 417.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="06" transform="translate(305 444.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#sleeve" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="17" transform="translate(429 457.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
+            <g class="cell loose" data-at="07" transform="translate(356 492.5)"><use href="#empty"/><use href="#node" class="secret"/><use href="#tile" class="lid"/><use href="#corners" class="locator"/></g>
           </g>
           <!-- /tiles -->
         </svg>
-        <div class="sweep-hint">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m3 2 13 8-6.1 1.6L6 17Z"/></svg>
-          Hover to sweep
-        </div>
       </div>
     </section>
   </div>
