@@ -16,8 +16,25 @@
       <use href="#face" stroke="#81caff" stroke-width="1.5" fill="#0c349f" fill-opacity=".78"/>
       <path stroke="#bacfff" stroke-width="3" d="m-44 -10-12 5 9 7M-16 27l8 6 12-5M46 -3l10 8-13 6M-4 -28l12-5 9 7"/>
     </g>
-    <g id="one"><use href="#cell"/><path d="M-7 -6 0 -14V13M-10 13H10" transform="matrix(1 -.44 .56 .79 0 0)" stroke="white" stroke-width="5"/></g>
-    <g id="two"><use href="#cell"/><path d="M-10 -7v-3l4 -4H6l4 4v6L-10 8v6H11" transform="matrix(1 -.44 .56 .79 0 0)" stroke="#63fff1" stroke-width="5"/></g>
+    <g id="node">
+      <use href="#cell"/>
+      <g transform="matrix(1 -.44 .56 .79 0 0)" stroke="#c7e6ff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-5 -4-15 -12M5 -4l10-8M-5 4l-10 8M5 4l10 8"/>
+        <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#092d77"/>
+        <circle cx="-15" cy="-12" r="3" fill="#c7e6ff" stroke="none"/>
+        <circle cx="15" cy="-12" r="3" fill="#c7e6ff" stroke="none"/>
+        <circle cx="-15" cy="12" r="3" fill="#c7e6ff" stroke="none"/>
+        <circle cx="15" cy="12" r="3" fill="#c7e6ff" stroke="none"/>
+      </g>
+    </g>
+    <g id="scan-key">
+      <use href="#cell"/>
+      <g transform="matrix(1 -.44 .56 .79 0 0)" stroke="#63fff1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="-7" cy="0" r="7.8" fill="#092d77"/>
+        <circle cx="-7" cy="0" r="2.2" fill="#63fff1" stroke="none"/>
+        <path d="M1 0h17M9 0v5.6M14 0v4"/>
+      </g>
+    </g>
   </defs>
   <rect width="600" height="338" fill="url(#cover)"/>
   <g opacity=".43" stroke="#88d9ff">
@@ -27,10 +44,10 @@
   </g>
   <use href="#key" x="525" y="27"/><use href="#key" x="573" y="77"/>
   <use href="#key" x="338" y="59"/><use href="#key" x="405" y="101"/>
-  <use href="#one" x="456" y="153"/><use href="#one" x="591" y="93"/>
-  <use href="#two" x="523" y="123"/><use href="#one" x="388" y="183"/>
-  <use href="#key" x="614" y="164"/><use href="#two" x="440" y="223"/>
-  <use href="#one" x="560" y="234"/><use href="#key" x="493" y="264"/>
+  <use href="#node" x="456" y="153"/><use href="#node" x="591" y="93"/>
+  <use href="#scan-key" x="523" y="123"/><use href="#node" x="388" y="183"/>
+  <use href="#key" x="614" y="164"/><use href="#scan-key" x="440" y="223"/>
+  <use href="#node" x="560" y="234"/><use href="#key" x="493" y="264"/>
   <use href="#key" x="385" y="286"/><use href="#key" x="542" y="320"/>
   <g transform="translate(508 193)">
     <use href="#face" stroke="#ffbd89" stroke-width="2.5" fill="#1b3aac"/>
